@@ -12,25 +12,33 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start; /* Изменено для длинного текста, чтобы он не обрезался сверху */
     color: #7a1f3d;
     text-align: center;
-    padding: 20px;
-    overflow-x: hidden; /* чтобы не было горизонтальной прокрутки */
+    padding: 50px 20px; /* Добавлен отступ сверху и снизу */
+    overflow-x: hidden;
+    overflow-y: auto; /* Разрешаем прокрутку, если текст не помещается на экран */
   }
-  h1 {
-    font-size: 3rem;
+
+  /* ===== Заголовок-письмо ===== */
+  .love-letter {
+    font-size: clamp(1.1rem, 3vw, 1.5rem); /* Умный размер: на телефоне меньше, на ПК больше */
+    font-weight: 600;
+    line-height: 1.6; /* Чтобы текст не слипался */
+    max-width: 800px; /* Ограничиваем ширину для удобства чтения */
     margin-bottom: 15px;
     text-shadow: 1px 1px 3px rgba(255,255,255,0.6);
     position: relative;
     z-index: 20;
   }
+
   .subtitle {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     margin-bottom: 40px;
     opacity: 0.9;
     position: relative;
     z-index: 20;
+    font-weight: 700;
   }
 
   /* ===== цветы ===== */
@@ -117,6 +125,7 @@
     transition: transform 0.2s, opacity 0.4s;
     position: relative;
     z-index: 20;
+    margin-bottom: 20px;
   }
   #revealBtn:hover { transform: scale(1.07); }
   #revealBtn:active { transform: scale(0.96); }
@@ -133,7 +142,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px; /* отступ между таймером и фото */
+    gap: 25px;
   }
   .timer-wrap.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .timer-wrap.hidden { display: none; }
@@ -186,7 +195,6 @@
 
   <!-- ===== Лозы по краям ===== -->
   <div class="vines-layer">
-    <!-- левая вертикальная -->
     <svg class="vine vine-left" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
       <g>
         <path d="M50,0 Q45,125 50,250 Q55,375 50,500 Q45,625 50,750 Q55,875 50,1000"/>
@@ -202,7 +210,6 @@
       </g>
     </svg>
 
-    <!-- правая вертикальная -->
     <svg class="vine vine-right" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
       <g>
         <path d="M50,0 Q55,125 50,250 Q45,375 50,500 Q55,625 50,750 Q45,875 50,1000"/>
@@ -218,7 +225,6 @@
       </g>
     </svg>
 
-    <!-- верхняя горизонтальная -->
     <svg class="vine vine-top" viewBox="0 0 1500 100" preserveAspectRatio="none" aria-hidden="true">
       <g>
         <path d="M0,50 Q125,35 250,50 Q375,65 500,50 Q625,35 750,50 Q875,65 1000,50 Q1125,35 1250,50 Q1375,65 1500,50"/>
@@ -234,7 +240,6 @@
       </g>
     </svg>
 
-    <!-- нижняя горизонтальная -->
     <svg class="vine vine-bottom" viewBox="0 0 1500 100" preserveAspectRatio="none" aria-hidden="true">
       <g>
         <path d="M0,50 Q125,65 250,50 Q375,35 500,50 Q625,65 750,50 Q875,35 1000,50 Q1125,65 1250,50 Q1375,35 1500,50"/>
@@ -337,7 +342,11 @@
 
   <div class="hearts-layer" id="heartsLayer"></div>
 
-  <h1>Здесь будет заголовок 💕</h1>
+  <!-- ===== Твой текст ===== -->
+  <div class="love-letter">
+    привет солнца я так рад что встретил тебя и больше не могу представить жизнь без тебя❤️. Ты стала для меня всем миром, только моим невероятным миром💕 чьи сообщения я жду затаив дыхание, Кристина🌹. В твоих объятиях я готов забыть про остальной мир, твой смех может развеселить меня в самый грустный день, твой голос я готов слушать каждый миг который вообще слышу💗. Я невероятно сильно тебя люблю моё яркое солнышко 💋💋💋
+  </div>
+
   <p class="subtitle">мы вместе уже вот столько</p>
 
   <button id="revealBtn">тыкни сюда</button>
@@ -351,7 +360,6 @@
       <div class="cell"><span class="num" id="seconds">0</span><div class="label" id="lblSeconds">секунд</div></div>
     </div>
 
-    <!-- ===== ФОТО ПОД ТАЙМЕРОМ ===== -->
     <div class="photo-wrap">
       <img src="https://i.ibb.co/0pqGgnDj/IMG-20261206-020917.jpg" alt="Наше фото">
     </div>

@@ -16,7 +16,7 @@
     color: #7a1f3d;
     text-align: center;
     padding: 20px;
-    overflow: hidden;
+    overflow-x: hidden; /* чтобы не было горизонтальной прокрутки */
   }
   h1 {
     font-size: 3rem;
@@ -130,6 +130,10 @@
     pointer-events: none;
     position: relative;
     z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; /* отступ между таймером и фото */
   }
   .timer-wrap.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .timer-wrap.hidden { display: none; }
@@ -156,6 +160,25 @@
     font-size: 1.05rem;
     opacity: 0.8;
     margin-top: 6px;
+  }
+
+  /* ===== фото под таймером ===== */
+  .photo-wrap {
+    background: #fff;
+    padding: 10px;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(180, 60, 100, 0.25);
+    max-width: 500px;
+    width: 90vw;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .photo-wrap img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
   }
 </style>
 </head>
@@ -326,6 +349,11 @@
       <div class="cell"><span class="num" id="hours">0</span><div class="label" id="lblHours">часов</div></div>
       <div class="cell"><span class="num" id="minutes">0</span><div class="label" id="lblMinutes">минут</div></div>
       <div class="cell"><span class="num" id="seconds">0</span><div class="label" id="lblSeconds">секунд</div></div>
+    </div>
+
+    <!-- ===== ФОТО ПОД ТАЙМЕРОМ ===== -->
+    <div class="photo-wrap">
+      <img src="https://i.ibb.co/0pqGgnDj/IMG-20261206-020917.jpg" alt="Наше фото">
     </div>
   </div>
 

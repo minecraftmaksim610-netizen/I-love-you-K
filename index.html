@@ -16,12 +16,73 @@
     color: #7a1f3d;
     text-align: center;
     padding: 20px;
+    overflow: hidden;
   }
   h1 {
-    font-size: 2.2rem;
-    margin-bottom: 30px;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
     text-shadow: 1px 1px 3px rgba(255,255,255,0.6);
   }
+  .subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  .hearts-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+  }
+  .heart {
+    position: absolute;
+    top: -60px;
+    will-change: transform;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
+  }
+
+  #revealBtn {
+    border: none;
+    cursor: pointer;
+    background: #fff;
+    color: #d6336c;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 16px 38px;
+    border-radius: 50px;
+    box-shadow: 0 8px 22px rgba(180, 60, 100, 0.3);
+    transition: transform 0.2s, opacity 0.4s;
+  }
+  #revealBtn:hover { transform: scale(1.07); }
+  #revealBtn:active { transform: scale(0.96); }
+  #revealBtn.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .timer-wrap {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+  }
+  .timer-wrap.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .timer-wrap.hidden {
+    display: none;
+  }
+
   .timer {
     display: flex;
     flex-wrap: wrap;
@@ -49,20 +110,25 @@
 </head>
 <body>
 
-  <h1>Здесь будет заголовок 💕</h1>
+  <div class="hearts-layer" id="heartsLayer"></div>
 
-  <div class="timer">
-    <div class="cell"><span class="num" id="months">0</span><div class="label">месяцев</div></div>
-    <div class="cell"><span class="num" id="days">0</span><div class="label">дней</div></div>
-    <div class="cell"><span class="num" id="hours">0</span><div class="label">часов</div></div>
-    <div class="cell"><span class="num" id="minutes">0</span><div class="label">минут</div></div>
-    <div class="cell"><span class="num" id="seconds">0</span><div class="label">секунд</div></div>
+  <h1>Здесь будет заголовок 💕</h1>
+  <p class="subtitle">мы вместе уже вот столько</p>
+
+  <button id="revealBtn">тыкни сюда</button>
+
+  <div class="timer-wrap hidden" id="timerWrap">
+    <div class="timer">
+      <div class="cell"><span class="num" id="months">0</span><div class="label" id="lblMonths">месяцев</div></div>
+      <div class="cell"><span class="num" id="days">0</span><div class="label" id="lblDays">дней</div></div>
+      <div class="cell"><span class="num" id="hours">0</span><div class="label" id="lblHours">часов</div></div>
+      <div class="cell"><span class="num" id="minutes">0</span><div class="label" id="lblMinutes">минут</div></div>
+      <div class="cell"><span class="num" id="seconds">0</span><div class="label" id="lblSeconds">секунд</div></div>
+    </div>
   </div>
 
 <script>
-  // ⚠️ Укажи здесь дату и время, когда вы начали встречаться
-  // Формат: Год, Месяц (0 = январь, 11 = декабрь), День, Часы, Минуты
-  const startDate = new Date(2023, 0, 1, 18, 0, 0);
+  const startDate = new Date(2026, 5, 7, 0, 0, 0); // 7 июня 2026
 
   function plural(n, forms) {
     n = Math.abs(n) % 100;
@@ -76,21 +142,17 @@
   function updateTimer() {
     const now = new Date();
 
-    // считаем полные месяцы
     let months = (now.getFullYear() - startDate.getFullYear()) * 12
                + (now.getMonth() - startDate.getMonth());
 
-    // дата через N месяцев от старта
     let anchor = new Date(startDate);
     anchor.setMonth(anchor.getMonth() + months);
-    // если прибавили слишком много — откатываем на месяц
     while (anchor > now) {
       months--;
       anchor = new Date(startDate);
       anchor.setMonth(anchor.getMonth() + months);
     }
 
-    // остаток после месяцев
     let diff = now - anchor;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
@@ -102,10 +164,50 @@
     document.getElementById('hours').textContent = hours;
     document.getElementById('minutes').textContent = minutes;
     document.getElementById('seconds').textContent = seconds;
+
+    document.getElementById('lblMonths').textContent  = plural(months,  ['месяц', 'месяца', 'месяцев']);
+    document.getElementById('lblDays').textContent    = plural(days,    ['день', 'дня', 'дней']);
+    document.getElementById('lblHours').textContent   = plural(hours,   ['час', 'часа', 'часов']);
+    document.getElementById('lblMinutes').textContent = plural(minutes, ['минута', 'минуты', 'минут']);
+    document.getElementById('lblSeconds').textContent = plural(seconds, ['секунда', 'секунды', 'секунд']);
   }
 
   updateTimer();
   setInterval(updateTimer, 1000);
+
+  function heartRain(duration = 3500) {
+    const layer = document.getElementById('heartsLayer');
+    const hearts = ['💗','💖','💕','💞','❤️','🌸','💘'];
+    const start = Date.now();
+
+    const interval = setInterval(() => {
+      if (Date.now() - start > duration) {
+        clearInterval(interval);
+        return;
+      }
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      const dur = 2 + Math.random() * 2;
+      h.style.animationDuration = dur + 's';
+      h.style.fontSize = (18 + Math.random() * 26) + 'px';
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000 + 300);
+    }, 70);
+  }
+
+  const btn = document.getElementById('revealBtn');
+  const timerWrap = document.getElementById('timerWrap');
+
+  btn.addEventListener('click', () => {
+    heartRain(3500);
+    btn.classList.add('hide');
+    timerWrap.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      setTimeout(() => timerWrap.classList.add('show'), 50);
+    });
+  });
 </script>
 </body>
 </html>

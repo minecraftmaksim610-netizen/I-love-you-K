@@ -15,7 +15,6 @@
     justify-content: flex-start;
     color: #7a1f3d;
     text-align: center;
-    /* Увеличили отступ сверху (110px), чтобы лоза не перекрывала текст */
     padding: 110px 20px 50px 20px; 
     overflow-x: hidden;
     overflow-y: auto;
@@ -34,8 +33,9 @@
   }
 
   .subtitle {
-    font-size: 1.3rem;
-    margin-bottom: 40px;
+    font-size: 1.8rem; /* Увеличили размер */
+    margin-top: 0;
+    margin-bottom: 20px; /* Отступ до таймера */
     opacity: 0.9;
     position: relative;
     z-index: 20;
@@ -126,7 +126,7 @@
     transition: transform 0.2s, opacity 0.4s;
     position: relative;
     z-index: 20;
-    margin-bottom: 20px;
+    margin-bottom: 25px; /* Немного увеличили отступ от кнопки до новой надписи */
   }
   #revealBtn:hover { transform: scale(1.07); }
   #revealBtn:active { transform: scale(0.96); }
@@ -194,7 +194,7 @@
   .initials {
     font-size: 2rem;
     font-weight: 800;
-    color: #d6336c; /* Яркий розовый для контраста */
+    color: #d6336c;
     margin-top: 5px;
     text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
     letter-spacing: 2px;
@@ -356,9 +356,10 @@
     привет солнца я так рад что встретил тебя и больше не могу представить жизнь без тебя❤️. Ты стала для меня всем миром, только моим невероятным миром💕 чьи сообщения я жду затаив дыхание, Кристина🌹. В твоих объятиях я готов забыть про остальной мир, твой смех может развеселить меня в самый грустный день, твой голос я готов слушать каждый миг который вообще слышу💗. Я невероятно сильно тебя люблю моё яркое солнышко 💋💋💋
   </div>
 
-  <p class="subtitle">мы вместе уже вот столько</p>
-
   <button id="revealBtn">тыкни сюда</button>
+
+  <!-- Надпись перенесена сюда и увеличена -->
+  <p class="subtitle">мы вместе уже вот столько</p>
 
   <div class="timer-wrap hidden" id="timerWrap">
     <div class="timer">
@@ -373,7 +374,6 @@
       <img src="https://i.ibb.co/0pqGgnDj/IMG-20261206-020917.jpg" alt="Наше фото">
     </div>
 
-    <!-- Новая подпись -->
     <div class="initials">❤️К&М❤️</div>
   </div>
 

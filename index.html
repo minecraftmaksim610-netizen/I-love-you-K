@@ -29,6 +29,31 @@
     opacity: 0.9;
   }
 
+  /* ===== цветы по краям ===== */
+  .flowers-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .flower {
+    position: absolute;
+    color: #b83d68;          /* тёмный оттенок розового */
+    stroke: currentColor;
+    fill: none;
+    opacity: 0.7;
+  }
+  /* углы */
+  .f-tl { top: -10px;    left: -10px;   width: 140px; transform: rotate(15deg);  }
+  .f-tr { top: -10px;    right: -10px;  width: 120px; transform: rotate(-25deg); }
+  .f-bl { bottom: -10px; left: -10px;   width: 120px; transform: rotate(-10deg); }
+  .f-br { bottom: -10px; right: -10px;  width: 150px; transform: rotate(20deg);  }
+  /* края */
+  .f-l1 { top: 25%;  left: -25px;  width: 90px;  transform: rotate(10deg);  }
+  .f-l2 { top: 60%;  left: -30px;  width: 70px;  transform: rotate(-15deg); }
+  .f-r1 { top: 35%;  right: -25px; width: 100px; transform: rotate(-10deg); }
+  .f-r2 { top: 70%;  right: -30px; width: 75px;  transform: rotate(15deg);  }
+
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -60,6 +85,8 @@
     border-radius: 50px;
     box-shadow: 0 8px 22px rgba(180, 60, 100, 0.3);
     transition: transform 0.2s, opacity 0.4s;
+    position: relative;
+    z-index: 20;
   }
   #revealBtn:hover { transform: scale(1.07); }
   #revealBtn:active { transform: scale(0.96); }
@@ -73,6 +100,8 @@
     transform: translateY(30px);
     transition: opacity 0.8s ease, transform 0.8s ease;
     pointer-events: none;
+    position: relative;
+    z-index: 20;
   }
   .timer-wrap.show {
     opacity: 1;
@@ -106,9 +135,104 @@
     opacity: 0.8;
     margin-top: 5px;
   }
+
+  /* заголовок и подпись поверх цветов */
+  h1, .subtitle { position: relative; z-index: 20; }
 </style>
 </head>
 <body>
+
+  <!-- ===== Цветы по краям ===== -->
+  <div class="flowers-layer">
+    <!-- SVG-шаблон цветка (5 лепестков, только контур) -->
+    <svg class="flower f-tl" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-tr" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-bl" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-br" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-l1" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-l2" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-r1" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+
+    <svg class="flower f-r2" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="50" cy="22" rx="10" ry="20"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="22" rx="10" ry="20" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </svg>
+  </div>
 
   <div class="hearts-layer" id="heartsLayer"></div>
 
@@ -128,7 +252,7 @@
   </div>
 
 <script>
-  const startDate = new Date(2026, 5, 7, 0, 0, 0); // 7 июня 2026
+  const startDate = new Date(2026, 5, 7, 0, 0, 0);
 
   function plural(n, forms) {
     n = Math.abs(n) % 100;
@@ -141,10 +265,8 @@
 
   function updateTimer() {
     const now = new Date();
-
     let months = (now.getFullYear() - startDate.getFullYear()) * 12
                + (now.getMonth() - startDate.getMonth());
-
     let anchor = new Date(startDate);
     anchor.setMonth(anchor.getMonth() + months);
     while (anchor > now) {
@@ -152,7 +274,6 @@
       anchor = new Date(startDate);
       anchor.setMonth(anchor.getMonth() + months);
     }
-
     let diff = now - anchor;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
@@ -179,12 +300,8 @@
     const layer = document.getElementById('heartsLayer');
     const hearts = ['💗','💖','💕','💞','❤️','🌸','💘'];
     const start = Date.now();
-
     const interval = setInterval(() => {
-      if (Date.now() - start > duration) {
-        clearInterval(interval);
-        return;
-      }
+      if (Date.now() - start > duration) { clearInterval(interval); return; }
       const h = document.createElement('div');
       h.className = 'heart';
       h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
@@ -199,7 +316,6 @@
 
   const btn = document.getElementById('revealBtn');
   const timerWrap = document.getElementById('timerWrap');
-
   btn.addEventListener('click', () => {
     heartRain(3500);
     btn.classList.add('hide');

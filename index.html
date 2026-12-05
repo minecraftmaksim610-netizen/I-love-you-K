@@ -12,20 +12,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; /* Изменено для длинного текста, чтобы он не обрезался сверху */
+    justify-content: flex-start;
     color: #7a1f3d;
     text-align: center;
-    padding: 50px 20px; /* Добавлен отступ сверху и снизу */
+    /* Увеличили отступ сверху (110px), чтобы лоза не перекрывала текст */
+    padding: 110px 20px 50px 20px; 
     overflow-x: hidden;
-    overflow-y: auto; /* Разрешаем прокрутку, если текст не помещается на экран */
+    overflow-y: auto;
   }
 
   /* ===== Заголовок-письмо ===== */
   .love-letter {
-    font-size: clamp(1.1rem, 3vw, 1.5rem); /* Умный размер: на телефоне меньше, на ПК больше */
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
     font-weight: 600;
-    line-height: 1.6; /* Чтобы текст не слипался */
-    max-width: 800px; /* Ограничиваем ширину для удобства чтения */
+    line-height: 1.6;
+    max-width: 800px;
     margin-bottom: 15px;
     text-shadow: 1px 1px 3px rgba(255,255,255,0.6);
     position: relative;
@@ -179,7 +180,6 @@
     box-shadow: 0 6px 18px rgba(180, 60, 100, 0.25);
     max-width: 500px;
     width: 90vw;
-    margin-top: 10px;
     display: flex;
     justify-content: center;
   }
@@ -188,6 +188,16 @@
     height: auto;
     border-radius: 14px;
     display: block;
+  }
+
+  /* ===== Подпись К&М ===== */
+  .initials {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #d6336c; /* Яркий розовый для контраста */
+    margin-top: 5px;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+    letter-spacing: 2px;
   }
 </style>
 </head>
@@ -342,7 +352,6 @@
 
   <div class="hearts-layer" id="heartsLayer"></div>
 
-  <!-- ===== Твой текст ===== -->
   <div class="love-letter">
     привет солнца я так рад что встретил тебя и больше не могу представить жизнь без тебя❤️. Ты стала для меня всем миром, только моим невероятным миром💕 чьи сообщения я жду затаив дыхание, Кристина🌹. В твоих объятиях я готов забыть про остальной мир, твой смех может развеселить меня в самый грустный день, твой голос я готов слушать каждый миг который вообще слышу💗. Я невероятно сильно тебя люблю моё яркое солнышко 💋💋💋
   </div>
@@ -363,6 +372,9 @@
     <div class="photo-wrap">
       <img src="https://i.ibb.co/0pqGgnDj/IMG-20261206-020917.jpg" alt="Наше фото">
     </div>
+
+    <!-- Новая подпись -->
+    <div class="initials">❤️К&М❤️</div>
   </div>
 
 <script>
